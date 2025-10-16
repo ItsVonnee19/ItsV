@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  # MySQL Database Service
+  database:
+    image: mysql:8.0
+    container_name: proj-database-1
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: pawprint
+      MYSQL_USER: pawuser
+      MYSQL_PASSWORD: pawpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # phpMyAdmin for database management
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: proj-phpmyadmin-1
+    restart: always
+    environment:
+      PMA_HOST: database
+      PMA_USER: pawuser
+      PMA_PASSWORD: pawpass
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    depends_on:
+      - database
+
+volumes:
+  mysql_data:

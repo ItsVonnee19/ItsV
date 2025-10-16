@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bookings{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container">
+        <h1>🐾 Bookings List 🐾</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Pet</th>
+                    <th>Owner</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.date ? booking.date|date('Y-m-d') : '' }}</td>
+                        <td>{{ booking.time ? booking.time|date('H:i') : '' }}</td>
+                        <td>{{ booking.service }}</td>
+                        <td>{{ booking.status }}</td>
+                        <td>{{ booking.pet.name }}</td>
+                        <td>{{ booking.owner.name }}</td>
+                        <td class="action-links">
+                            <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-secondary btn-sm">👁 Show</a>
+                            <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-primary btn-sm">✏ Edit</a>
+                            <form method="post" action="{{ path('app_booking_delete', {'id': booking.id}) }}" style="display:inline-block;" onsubmit="return confirm('Are you sure?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ booking.id) }}">
+                            <button class="btn btn-danger btn-sm">🗑 Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">No bookings found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="form-actions">
+         <a href="{{ path('app_booking_new') }}" class="btn btn-primary">➕ Create New Booking</a>
+        <a href="{{ path('app_home') }}" class="btn btn-secondary">🏠 Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

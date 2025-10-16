@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+{% block title %}Pets List{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container">
+        <h1>🐾 Pets List 🐾</h1>
+
+        <!-- Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Species</th>
+                    <th>Age</th>
+                    <th>Owner</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pet in pets %}
+                    <tr>
+                        <td>{{ pet.id }}</td>
+                        <td>{{ pet.name }}</td>
+                        <td>{{ pet.species }}</td>
+                        <td>{{ pet.age }}</td>
+                        <td>{{ pet.owner ? pet.owner.name : '—' }}</td>
+                        <td class="action-links">
+                            <a href="{{ path('app_pet_show', {'id': pet.id}) }}" class="btn btn-secondary btn-sm">👁 Show</a>
+                            <a href="{{ path('app_pet_edit', {'id': pet.id}) }}" class="btn btn-primary btn-sm">✏ Edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">No pets found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Bottom Actions -->
+        <div class="form-actions">
+            <a href="{{ path('app_pet_new') }}" class="btn btn-primary">➕ Add New Pet</a>
+            <a href="{{ path('app_home') }}" class="btn btn-secondary">🏠 Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

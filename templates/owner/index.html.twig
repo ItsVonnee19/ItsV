@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+{% block title %}Owners List{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container">
+        <h1>🐶 Owners List 🐱</h1>
+
+        <!-- Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for owner in owners %}
+                    <tr>
+                        <td>{{ owner.id }}</td>
+                        <td>{{ owner.name }}</td>
+                        <td>{{ owner.email }}</td>
+                        <td>{{ owner.phone }}</td>
+                        <td class="action-links">
+                            <a href="{{ path('app_owner_show', {'id': owner.id}) }}" class="btn btn-secondary btn-sm">👁 Show</a>
+                            <a href="{{ path('app_owner_edit', {'id': owner.id}) }}" class="btn btn-primary btn-sm">✏ Edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No owners found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Bottom Actions -->
+        <div class="form-actions">
+            <a href="{{ path('app_owner_new') }}" class="btn btn-primary">➕ Add New Owner</a>
+            <a href="{{ path('app_home') }}" class="btn btn-secondary">🏠 Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

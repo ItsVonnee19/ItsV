@@ -1,0 +1,142 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PawPrint - Home{% endblock %}
+
+{% block body %}
+<div class="homepage">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <img src="{{ asset('build/images/Logo.png') }}" alt="PawPrint Logo" class="hero-logo">
+        <h1>🐾 Welcome to <span class="highlight">PawPrint</span> 🐾</h1>
+        <h2>“Every pet deserves love, comfort, and total attention.”</h2>
+        <p class="hero-subtext">
+            A trusted home for your furry friends — where play meets care, and care meets love.
+        </p>
+        <a href="{{ path('app_service') }}" class="btn-primary">Explore Our Services</a>
+    </section>
+
+    <!-- About Us -->
+    <section class="card about-card">
+        <h2>About PawPrint</h2>
+        <p>
+            At <strong>PawPrint</strong>, we’re more than just a pet care center — we’re a family of animal lovers.
+            Our mission is to create a home-like environment for your pets filled with warmth, comfort, and joy.
+        </p>
+        <p>
+            Whether it’s <em>daycare</em>, <em>boarding</em>, <em>grooming</em>, or <em>training</em>,
+            our professional staff provides personalized attention to ensure each pet feels loved, secure, and happy.
+        </p>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="card why-card">
+        <h2>Why Choose PawPrint?</h2>
+        <div class="reason-grid">
+            <div class="reason">
+                <span class="emoji">❤️</span>
+                <h3>Personalized Care</h3>
+                <p>Every pet has unique needs — we treat them like family, not numbers.</p>
+            </div>
+            <div class="reason">
+                <span class="emoji">🐕</span>
+                <h3>Professional Team</h3>
+                <p>Our groomers, trainers, and vets are certified professionals passionate about pets.</p>
+            </div>
+            <div class="reason">
+                <span class="emoji">🏡</span>
+                <h3>Clean & Cozy Facilities</h3>
+                <p>Safe, spacious, and hygienic spaces designed for relaxation and play.</p>
+            </div>
+            <div class="reason">
+                <span class="emoji">🌟</span>
+                <h3>Trusted by Families</h3>
+                <p>Hundreds of happy pet owners choose PawPrint as their pet’s second home.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat">
+                <h2>300+</h2>
+                <p>Happy Pets</p>
+            </div>
+            <div class="stat">
+                <h2>120+</h2>
+                <p>Loyal Pet Owners</p>
+            </div>
+            <div class="stat">
+                <h2>5+</h2>
+                <p>Years of Trusted Care</p>
+            </div>
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Support & Monitoring</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="card gallery-card">
+        <h2>Our Happy Companions</h2>
+        <div class="gallery">
+            <img src="{{ asset('build/images/pets.jpg') }}" alt="Pets">
+            <img src="{{ asset('build/images/Petsss.jpg') }}" alt="Petsss">
+            <img src="{{ asset('build/images/Pic1.jpg') }}" alt="Pic1">
+            <img src="{{ asset('build/images/Pic2.png') }}" alt="Pic2">
+        </div>
+        <p class="gallery-caption">Moments of love, joy, and care — captured every day at PawPrint.</p>
+    </section>
+
+        <!-- Videos Section -->
+    <section class="card videos-card">
+        <h2>🎥 Meet Our Happy Pets 🎥</h2>
+        <p class="video-caption">
+            Watch our furry friends play, learn, and enjoy their PawPrint adventures!
+        </p>
+        <div class="video-grid">
+            <video controls autoplay muted loop>
+                <source src="{{ asset('build/videos/Cute.mp4') }}" type="video/mp4">
+            </video>
+            <video controls autoplay muted loop>
+                <source src="{{ asset('build/videos/Cute2.mp4') }}" type="video/mp4">
+            </video>
+            <video controls autoplay muted loop>
+                <source src="{{ asset('build/videos/Cute3.mp4') }}" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="card testimonials-card">
+        <h2>What Pet Parents Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <p>“The staff at PawPrint treated our dog like their own — amazing service!”</p>
+                <h4>– Sarah & Max 🐶</h4>
+            </div>
+            <div class="testimonial">
+                <p>“Clean facilities, caring people, and my cat came back purring happily.”</p>
+                <h4>– Daniel & Luna 🐱</h4>
+            </div>
+            <div class="testimonial">
+                <p>“PawPrint made our travel stress-free knowing our pets were in great hands.”</p>
+                <h4>– Michelle & Coco 🐾</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <h2>🐾 Give Your Pet the Care They Deserve 🐾</h2>
+        <p>Book a service or schedule an appointment with our friendly staff today!</p>
+        <div class="cta-buttons">
+            <a href="{{ path('app_booking_new') }}" class="btn-primary">Book a Service</a>
+            <a href="{{ path('app_appointment_new') }}" class="btn-secondary">Set an Appointment</a>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

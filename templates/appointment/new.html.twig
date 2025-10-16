@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create New Appointment{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container">
+        <h1>🐕 Create New Appointment 🐕</h1>
+
+        <!-- Top Navigation Buttons -->
+        <div class="form-actions">
+            <a href="{{ path('app_appointment_index') }}" class="btn btn-secondary">⬅ Back to List</a>
+        </div>
+
+        <!-- Appointment Form -->
+        {{ form_start(form) }}
+            <div class="form-group">{{ form_row(form.date) }}</div>
+            <div class="form-group">{{ form_row(form.type) }}</div>
+            <div class="form-group">{{ form_row(form.pet) }}</div>
+            <div class="form-group">{{ form_row(form.owner) }}</div>
+            <div class="form-group">{{ form_row(form.notes) }}</div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary">💾 Save Appointment</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

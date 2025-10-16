@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Appointment{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container">
+        <h1>✏ Edit Appointment ✏</h1>
+
+        <div class="form-actions">
+            <a href="{{ path('app_appointment_index') }}" class="btn btn-secondary">⬅ Back to List</a>
+            <form method="post" action="{{ path('app_appointment_delete', {'id': appointment.id}) }}" style="display:inline-block;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ appointment.id) }}">
+                <button class="btn btn-danger">🗑 Delete</button>
+            </form>
+        </div>
+
+        {{ form_start(form) }}
+            <div class="form-group">{{ form_row(form.date) }}</div>
+            <div class="form-group">{{ form_row(form.type) }}</div>
+            <div class="form-group">{{ form_row(form.notes) }}</div>
+            <div class="form-group">{{ form_row(form.pet) }}</div>
+            <div class="form-group">{{ form_row(form.owner) }}</div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary">💾 Save Changes</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

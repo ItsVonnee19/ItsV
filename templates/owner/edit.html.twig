@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+{% block title %}Edit Owner{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container">
+        <h1>👤 Edit Owner 👤</h1>
+
+        <!-- Top Navigation -->
+        <div class="form-actions">
+            <a href="{{ path('app_owner_index') }}" class="btn btn-secondary">⬅ Back to List</a>
+        </div>
+
+        <!-- Owner Form -->
+        {{ form_start(form) }}
+            <div class="form-group">{{ form_row(form.name) }}</div>
+            <div class="form-group">{{ form_row(form.email) }}</div>
+            <div class="form-group">{{ form_row(form.phone) }}</div>
+
+            <!-- Form Buttons -->
+            <div class="form-actions">
+                <button class="btn btn-primary">💾 Update Owner</button>
+                {{ include('owner/_delete_form.html.twig', {'button_class': 'btn btn-danger'}) }}
+            </div>
+
+            {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

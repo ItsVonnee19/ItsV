@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Appointment Details{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container">
+        <h1>🐕 Appointment Details 🐕</h1>
+
+        <div class="form-actions">
+            <a href="{{ path('app_appointment_index') }}" class="btn btn-secondary">⬅ Back to List</a>
+            <a href="{{ path('app_appointment_edit', {'id': appointment.id}) }}" class="btn btn-primary">✏ Edit</a>
+
+            <form method="post" action="{{ path('app_appointment_delete', {'id': appointment.id}) }}" style="display:inline-block;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ appointment.id) }}">
+                <button class="btn btn-danger">🗑 Delete</button>
+            </form>
+        </div>
+
+        <table>
+            <tbody>
+                <tr>
+                    <th>Date</th>
+                    <td>{{ appointment.date ? appointment.date|date('Y-m-d') : '' }}</td>
+                </tr>
+                <tr>
+                    <th>Type</th>
+                    <td>{{ appointment.type }}</td>
+                </tr>
+                <tr>
+                    <th>Notes</th>
+                    <td>{{ appointment.notes }}</td>
+                </tr>
+                <tr>
+                    <th>Pet</th>
+                    <td>{{ appointment.pet.name }}</td>
+                </tr>
+                <tr>
+                    <th>Owner</th>
+                    <td>{{ appointment.owner.name }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

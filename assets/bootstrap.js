@@ -1,5 +1,7 @@
-import { startStimulusApp } from '@symfony/stimulus-bundle';
+// assets/bootstrap.js
 
-const app = startStimulusApp();
-// register any custom, 3rd party controllers here
-// app.register('some_controller_name', SomeImportedController);
+// Import your CSS entrypoint
+import './styles/app.css';
+
+// If you need custom JS later, you can write it here
+console.log('PawPrint frontend loaded!');

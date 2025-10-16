@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PawPrint - Our Services{% endblock %}
+
+{% block body %}
+<div class="services-container">
+
+    <h1 class="page-title">🐾 Our Services 🐾</h1>
+
+    <div class="service-grid">
+
+        <!-- Pet Daycare -->
+        <div class="service-card">
+            <video autoplay muted loop class="service-media">
+                <source src="{{ asset('build/videos/Daycare1.mp4') }}" type="video/mp4">
+            </video>
+            <div class="service-details">
+                <h3>Pet Daycare</h3>
+                <p>A fun, safe environment where pets play and make friends.</p>
+                <p class="rate">💰 Rate: ₱500 / day</p>
+            </div>
+            <div class="btn-box">
+                <a href="{{ path('app_booking_new', {'service': 'Pet Daycare'}) }}" class="btn-book">Book Now</a>
+            </div>
+        </div>
+
+        <!-- Boarding -->
+        <div class="service-card">
+            <img src="{{ asset('build/images/Boarding1.jpg') }}" class="service-media" alt="Boarding">
+            <div class="service-details">
+                <h3>Boarding</h3>
+                <p>Comfortable stays with loving care while owners are away.</p>
+                <p class="rate">💰 Rate: ₱800 / night</p>
+            </div>
+            <div class="btn-box">
+                <a href="{{ path('app_booking_new', {'service': 'Boarding'}) }}" class="btn-book">Book Now</a>
+            </div>
+        </div>
+
+        <!-- Grooming & Spa -->
+        <div class="service-card">
+            <img src="{{ asset('build/images/Grooming1.jpg') }}" class="service-media" alt="Grooming">
+            <div class="service-details">
+                <h3>Grooming & Spa</h3>
+                <p>Gentle grooming to keep pets clean, healthy, and happy.</p>
+                <p class="rate">💰 Rate: ₱400 / session</p>
+            </div>
+            <div class="btn-box">
+                <a href="{{ path('app_appointment_new', {'service': 'Grooming & Spa'}) }}" class="btn-book">Set Appointment</a>
+            </div>
+        </div>
+
+        <!-- Training -->
+        <div class="service-card">
+            <video autoplay muted loop class="service-media">
+                <source src="{{ asset('build/videos/Training2.mp4') }}" type="video/mp4">
+            </video>
+            <div class="service-details">
+                <h3>Training</h3>
+                <p>Positive and effective pet training guided by professionals.</p>
+                <p class="rate">💰 Rate: ₱1000 / course</p>
+            </div>
+            <div class="btn-box">
+                <a href="{{ path('app_booking_new', {'service': 'Training'}) }}" class="btn-book">Book Now</a>
+            </div>
+        </div>
+
+        <!-- Veterinary Care -->
+        <div class="service-card">
+            <img src="{{ asset('build/images/Vet1.jpg') }}" class="service-media" alt="Veterinary Care">
+            <div class="service-details">
+                <h3>Veterinary Care</h3>
+                <p>Comprehensive medical attention and checkups for all pets.</p>
+                <p class="rate">💰 Rate: ₱700 / visit (may vary)</p>
+            </div>
+            <div class="btn-box">
+                <a href="{{ path('app_appointment_new', {'service': 'Veterinary Care'}) }}" class="btn-book">Set Appointment</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

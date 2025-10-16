@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Booking{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="card-container form-card">
+        <h1>🐾 Create New Booking 🐾</h1>
+
+        {{ form_start(form, {'attr': {'class': 'styled-form'}}) }}
+            <div class="form-group">{{ form_row(form.date) }}</div>
+            <div class="form-group">{{ form_row(form.time) }}</div>
+            <div class="form-group">{{ form_row(form.service) }}</div>
+            <div class="form-group">{{ form_row(form.status) }}</div>
+            <div class="form-group">{{ form_row(form.pet) }}</div>
+            <div class="form-group">{{ form_row(form.owner) }}</div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary">💾 Save Booking</button>
+                <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">⬅ Back to List</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
